@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog — UFITINEMA Junior</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      .page-header {
+        padding: 8rem 7% 4rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        padding: 3rem 7% 6rem;
+      }
+
+      .post-card {
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+        cursor: pointer;
+      }
+
+      .post-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .post-cat {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--light-bronze);
+      }
+
+      .post-meta-sep {
+        color: var(--border);
+        font-size: 0.7rem;
+      }
+
+      .post-read-time {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .post-card h2 {
+        font-size: 1.25rem;
+        line-height: 1.35;
+        margin-bottom: 0.75rem;
+        transition: color var(--transition);
+      }
+      .post-card:hover h2 {
+        color: var(--light-bronze);
+      }
+
+      .post-excerpt {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        line-height: 1.75;
+        flex: 1;
+        margin-bottom: 1.5rem;
+      }
+
+      .post-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .post-date {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .post-link {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--light-bronze);
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        transition: gap var(--transition);
+      }
+      .post-card:hover .post-link {
+        gap: 0.6rem;
+      }
+
+      @media (max-width: 700px) {
+        .blog-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="nav-logo">UFITINEMA Junior</a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+
+    <div class="page-header fade-in">
+      <div class="section-label">Writing</div>
+      <h1 class="section-title">Blog</h1>
+      <div class="divider"></div>
+      <p class="section-subtitle">
+        Thoughts on software, design, and the craft of building things well.
+      </p>
+    </div>
+
+    <div class="blog-grid" id="blogGrid"></div>
+
+    <footer>
+      <div>© 2026 UFITINEMA Junior. Crafted with care.</div>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </footer>
+
+    <script src="data/posts.js"></script>
+    <script src="blog.js"></script>
+  </body>
+</html>

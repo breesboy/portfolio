@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post — UFITINEMA Junior</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 200;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--light-bronze),
+          var(--desert-sand)
+        );
+        width: 0%;
+        transition: width 0.1s linear;
+      }
+
+      .post-wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 9rem 2rem 6rem;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 2.5rem;
+        transition: color var(--transition);
+      }
+      .back-btn:hover {
+        color: var(--light-bronze);
+      }
+
+      .post-header {
+        margin-bottom: 3rem;
+      }
+
+      .post-header .post-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .post-cat {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--light-bronze);
+      }
+
+      .post-meta-sep {
+        color: var(--border);
+      }
+
+      .post-read-time {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .post-title {
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+
+      .post-date {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+
+      .post-divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 2rem 0 2.5rem;
+      }
+
+      .post-content {
+        font-size: 1.02rem;
+        line-height: 1.9;
+        color: var(--text);
+      }
+      .post-content p {
+        margin-bottom: 1.4rem;
+      }
+      .post-content h2 {
+        font-size: 1.4rem;
+        margin: 2.25rem 0 0.75rem;
+        color: var(--text);
+      }
+      .post-content strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .post-footer {
+        margin-top: 4rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .author-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--tag-bg);
+        border: 1.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: var(--light-bronze);
+      }
+
+      .author-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .author-role {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .share-btns {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .share-btns a {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        transition: all var(--transition);
+      }
+      .share-btns a:hover {
+        border-color: var(--light-bronze);
+        color: var(--light-bronze);
+      }
+
+      #notFound {
+        text-align: center;
+        padding: 3rem 0;
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <nav>
+      <a href="index.html" class="nav-logo">UFITINEMA Junior</a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html#about">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+
+    <div class="post-wrap" id="postWrap"></div>
+
+    <footer>
+      <div>© 2026 UFITINEMA Junior. Crafted with care.</div>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </footer>
+
+    <script src="data/posts.js"></script>
+    <script>
+      const saved = localStorage.getItem("theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+      const icon = document.querySelector("#themeToggle i");
+      icon.className =
+        saved === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const curr = document.documentElement.getAttribute("data-theme");
+        const next = curr === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        icon.className =
+          next === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+      });
+
+      document.getElementById("hamburger").addEventListener("click", () => {
+        document.getElementById("mobileNav").classList.toggle("open");
+      });
+
+      // Reading progress
+      window.addEventListener(
+        "scroll",
+        () => {
+          const doc = document.documentElement;
+          const scrolled =
+            (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+          document.getElementById("progressBar").style.width = scrolled + "%";
+        },
+        { passive: true },
+      );
+
+      // Load post
+      const id = parseInt(new URLSearchParams(location.search).get("id"));
+      const post = posts.find((p) => p.id === id);
+      const wrap = document.getElementById("postWrap");
+
+      if (!post) {
+        wrap.innerHTML = `<div id="notFound"><i class="fa-solid fa-file-circle-xmark" style="font-size:2rem;margin-bottom:1rem;color:var(--light-bronze)"></i><p>Post not found.</p><a href="blog.html" class="btn btn-outline" style="margin-top:1.5rem;display:inline-flex">Back to Blog</a></div>`;
+      } else {
+        document.title = post.title + " — UFITINEMA Junior";
+        wrap.innerHTML = `
+      <a href="blog.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Blog</a>
+      <div class="post-header fade-in">
+        <div class="post-meta">
+          <span class="post-cat">${post.category}</span>
+          <span class="post-meta-sep">·</span>
+          <span class="post-read-time"><i class="fa-regular fa-clock"></i> ${post.readTime} min read</span>
+        </div>
+        <h1 class="post-title">${post.title}</h1>
+        <div class="post-date">${post.date}</div>
+      </div>
+      <hr class="post-divider" />
+      <div class="post-content fade-in" style="transition-delay:0.1s">${post.content}</div>
+      <div class="post-footer fade-in" style="transition-delay:0.2s">
+        <div class="author">
+          <div class="author-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+          <div>
+            <div class="author-name">UFITINEMA Junior</div>
+            <div class="author-role">Full-Stack Developer</div>
+          </div>
+        </div>
+        <div class="share-btns">
+          <span style="font-size:0.8rem;color:var(--text-muted);align-self:center;margin-right:0.25rem">Share</span>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#"><i class="fa-solid fa-link"></i></a>
+        </div>
+      </div>`;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) e.target.classList.add("visible");
+            });
+          },
+          { threshold: 0.08 },
+        );
+        wrap.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — UFITINEMA Junior</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      .page-header {
+        padding: 8rem 7% 4rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .page-header .section-label {
+        margin-bottom: 0.5rem;
+      }
+      .page-header .section-title {
+        max-width: 500px;
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        padding: 2rem 7% 0;
+      }
+
+      .filter-btn {
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 500;
+        padding: 0.5rem 1.25rem;
+        border-radius: 30px;
+        border: 1.5px solid var(--border);
+        background: transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all var(--transition);
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        border-color: var(--light-bronze);
+        color: var(--light-bronze);
+        background: var(--tag-bg);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        padding: 2.5rem 7% 6rem;
+      }
+
+      .proj-card .proj-top {
+        padding: 1.8rem 1.8rem 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .proj-icon {
+        width: 52px;
+        height: 52px;
+        background: var(--tag-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        color: var(--light-bronze);
+      }
+
+      .proj-links {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .proj-links a {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        transition: all var(--transition);
+      }
+      .proj-links a:hover {
+        border-color: var(--light-bronze);
+        color: var(--light-bronze);
+      }
+
+      .proj-body {
+        padding: 1.25rem 1.8rem 1.8rem;
+      }
+      .proj-body h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.45rem;
+      }
+      .proj-body p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+      }
+      .proj-tags {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      .card.hidden {
+        display: none;
+      }
+
+      @media (max-width: 960px) {
+        .projects-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 580px) {
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="nav-logo">UFITINEMA Junior</a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+
+    <div class="page-header fade-in">
+      <div class="section-label">Portfolio</div>
+      <h1 class="section-title">All Projects</h1>
+      <div class="divider"></div>
+      <p class="section-subtitle">
+        A collection of things I've built — side projects, client work, and
+        experiments.
+      </p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="frontend">Frontend</button>
+      <button class="filter-btn" data-filter="backend">Backend</button>
+      <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+
+    <footer>
+      <div>© 2026 UFITINEMA Junior. Crafted with care.</div>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </footer>
+
+    <script src="data/projects.js"></script>
+    <script src="projects.js"></script>
+  </body>
+</html>
